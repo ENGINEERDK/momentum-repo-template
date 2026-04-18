@@ -35,14 +35,14 @@ RUN pip install --upgrade pip && \
     if [ -f src/repository/requirements.txt ]; then \
         pip install -r src/repository/requirements.txt; \
     fi && \
-    pip install coverage xml-to-junit-xml
+    pip install coverage
 
 # Build
 RUN . /opt/ros/humble/setup.sh && \
-    colcon build \
-    --symlink-install \
-    --event-handlers console_direct+ \
-    --parallel-workers 4 \
+    colcon build \ 
+    --symlink-install \ 
+    --event-handlers console_direct+ \ 
+    --parallel-workers 4 \ 
     2>&1 | tee build.log
 
 # Run tests with coverage and reports
@@ -53,9 +53,9 @@ CMD ["/bin/bash", "-c", "\
     source ${WORKSPACE}/install/setup.bash && \
     \
     echo '=== Running ROS Tests ===' && \
-    colcon test \
-    --event-handlers console_direct+ \
-    --return-code-on-test-failure \
+    colcon test \ 
+    --event-handlers console_direct+ \ 
+    --return-code-on-test-failure \ 
     2>&1 | tee /test-results/colcon-test.log && \
     \
     echo '=== Test Results ===' && \
